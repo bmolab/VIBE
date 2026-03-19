@@ -17,9 +17,13 @@
 import os
 os.environ['PYOPENGL_PLATFORM'] = 'egl'
 
+import torch
+torch.backends.cudnn.benchmark = False
+torch.backends.cudnn.enabled = False
+
 import cv2
 import time
-import torch
+# import torch
 import joblib
 import shutil
 import colorsys
@@ -48,6 +52,7 @@ from lib.utils.demo_utils import (
 )
 
 MIN_NUM_FRAMES = 25
+
 
 
 def main(args):
