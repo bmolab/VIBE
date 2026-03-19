@@ -55,11 +55,11 @@ def extract_best_betas(input_path, output_folder):
         print("No valid tracks found.")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Extract average SMPL betas to a custom folder.")
+    parser = argparse.ArgumentParser(description="Extract average SMPL betas from VIBE output.")
     
-    # Define the two required inputs
-    parser.add_argument("input_path", help="Path to the vibe_output.pkl file")
-    parser.add_argument("output_folder", help="Folder where the .npy beta file should be saved")
+    # Using -- makes these named arguments
+    parser.add_argument("--input_path", required=True, help="Path to the vibe_output.pkl file")
+    parser.add_argument("--output_folder", required=True, help="Folder where the .npy file should be saved")
     
     args = parser.parse_args()
     
